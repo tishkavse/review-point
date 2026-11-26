@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера в Инсайт Текст (Insight Text) — Удаленная работа</title>
+    <!-- Авторская SVG-эмблема бренда в качестве фавиконки -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='ig' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='55%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='url(%23ig)'/%3E%3Cpath d='M21 19v26M43 19v26M21 41L43 23' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='17' r='4.2' fill='%23fb7185'/%3E%3C/svg%3E">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter и Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 7s ease-in-out infinite',
+                        'float-delayed': 'float 9s ease-in-out 2s infinite',
+                        'gradient-x': 'gradientX 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+                            '50%': { transform: 'translateY(-18px) scale(1.04)' },
+                        },
+                        gradientX: {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        },
+                        emblemPulse: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.95' },
+                            '50%': { transform: 'scale(1.22)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Стили и анимации авторской эмблемы «Инсайт Текст» */
+        .brand-emblem-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .brand-emblem-glow {
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.45), rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.45));
+            filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .group:hover .brand-emblem-glow,
+        .brand-emblem-showcase:hover .brand-emblem-glow {
+            opacity: 0.85;
+            transform: scale(1.06);
+        }
+        .group:hover .brand-emblem-svg,
+        .brand-emblem-showcase:hover .brand-emblem-svg {
+            transform: translateY(-1.5px) scale(1.04);
+        }
+        .brand-emblem-svg {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .emblem-insight-spark {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: emblemPulse 3.2s ease-in-out infinite;
+        }
+        .group:hover .emblem-insight-spark,
+        .brand-emblem-showcase:hover .emblem-insight-spark {
+            animation-duration: 1.1s;
+        }
+
+        /* Анимации появления блоков при прокрутке (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Плавная анимация для модального окна */
+        .modal-backdrop-enter {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        .modal-panel-enter {
+            animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.95) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Переливающийся градиент текста */
+        .animated-gradient-text {
+            background-size: 200% 200%;
+            animation: gradientX 6s ease infinite;
+        }
+
+        /* Плавное появление при переключении главных вкладок */
+        .tab-panel-animate {
+            animation: tabFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Всплывающее уведомление о копировании контакта (Toast) -->
+    <div id="copy-toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="copy-toast-text">Скопировано в буфер обмена</span>
+    </div>
+
+    <!-- 1. ШАПКА С ВКЛАДКАМИ (HEADER) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-3">
+                <!-- Логотип с авторской векторной эмблемой -->
+                <button type="button" data-tab-target="main" class="main-tab-trigger flex items-center gap-3 group text-left">
+                    <div class="brand-emblem-wrap w-10 h-10 sm:w-11 sm:h-11 rounded-2xl shadow-md shadow-brand-500/20">
+                        <div class="brand-emblem-glow"></div>
+                        <svg class="brand-emblem-svg w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="it-header-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#4f46e5"/>
+                                    <stop offset="52%" stop-color="#7c3aed"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                                <linearGradient id="it-spark-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fda4af"/>
+                                    <stop offset="100%" stop-color="#fb7185"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Контур скругленного диалогового блока / монограммы -->
+                            <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#it-header-grad)"/>
+                            <rect x="4.5" y="4.5" width="55" height="55" rx="16.5" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                            <!-- Мягкий диалоговый хвостик отклика внизу слева -->
+                            <path d="M16 57.5L11.5 61.5L12.5 55.2" fill="url(#it-header-grad)"/>
+                            <!-- Геометрическая «И» + динамическая диагональ смысла/текста -->
+                            <path d="M20 20V44M44 20V44" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/>
+                            <path d="M20 42.5L44 21.5" stroke="#e0f2fe" stroke-width="4.2" stroke-linecap="round"/>
+                            <!-- Тонкий акцент «инсайта» (искра смысла) -->
+                            <circle class="emblem-insight-spark" cx="46.5" cy="16.5" r="4.5" fill="url(#it-spark-grad)"/>
+                            <circle cx="46.5" cy="16.5" r="1.8" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-900 block leading-none">Инсайт Текст</span>
+                        <span class="text-xs font-medium text-brand-600 tracking-wider uppercase">Insight Text</span>
+                    </div>
+                </button>
+
+                <!-- Переключатель вкладок (Desktop) -->
+                <nav class="hidden lg:flex items-center p-1 bg-slate-100/90 border border-slate-200/70 rounded-2xl text-sm font-semibold" aria-label="Разделы сайта">
+                    <button type="button" data-tab-target="main" class="main-tab-btn active px-4 py-2 rounded-xl bg-white text-brand-600 shadow-sm transition-all">
+                        Главная и вакансии
+                    </button>
+                    <button type="button" data-tab-target="reviews" class="main-tab-btn px-4 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all inline-flex items-center gap-2">
+                        <span>Отзывы сотрудников</span>
+                        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">85+</span>
+                    </button>
+                    <button type="button" data-tab-target="about" class="main-tab-btn px-4 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+                        О компании и FAQ
+                    </button>
+                    <button type="button" data-tab-target="contacts" class="main-tab-btn px-4 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+                        Контакты
+                    </button>
+                </nav>
+
+                <!-- Быстрые контакты и кнопка отклика (Desktop) -->
+                <div class="flex items-center gap-2.5">
+                    <a href="https://t.me/insait-manager" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200/70 transition-all">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>@insait-manager</span>
+                    </a>
+                    <button type="button" data-scroll-apply="true" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm shadow-brand-600/20 hover:-translate-y-0.5 transition-all">
+                        Откликнуться
+                    </button>
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="Открыть меню">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <button type="button" data-tab-target="main" class="mobile-tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-base font-semibold bg-brand-50 text-brand-600">
+                Главная и вакансии (10)
+            </button>
+            <button type="button" data-tab-target="reviews" class="mobile-tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-between">
+                <span>Отзывы сотрудников</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">85+</span>
+            </button>
+            <button type="button" data-tab-target="about" class="mobile-tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">
+                О компании и FAQ
+            </button>
+            <button type="button" data-tab-target="contacts" class="mobile-tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">
+                Контакты
+            </button>
+            <div class="pt-2 flex flex-col gap-2">
+                <a href="https://t.me/insait-manager" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-5 py-2.5 text-sm font-semibold text-sky-700 bg-sky-50 border border-sky-200 rounded-xl">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Telegram: @insait-manager</span>
+                </a>
+                <button type="button" data-scroll-apply="true" class="mobile-close-menu block w-full text-center px-5 py-3 text-base font-semibold text-white bg-brand-600 rounded-xl">
+                    Откликнуться на вакансию
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ВКЛАДКА 1: ГЛАВНАЯ, УСЛОВИЯ И КАТАЛОГ 10 ВАКАНСИЙ                     -->
+    <!-- ===================================================================== -->
+    <main id="tab-view-main" class="tab-view tab-panel-animate">
+
+        <!-- ГЛАВНЫЙ ЭКРАН (HERO-БЛОК) -->
+        <section class="relative overflow-hidden bg-white pt-12 pb-20 sm:pt-20 sm:pb-24 border-b border-slate-200/70">
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="animate-float-slow absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-200/50 blur-3xl"></div>
+                <div class="animate-float-delayed absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-violet-200/50 blur-3xl"></div>
+                <div class="animate-float-slow absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-sky-100/60 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Бейдж -->
+                <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 -ml-4"></span>
+                    Открыт набор в «Инсайт Текст» • 10 направлений (без опыта и от 1 года)
+                </div>
+
+                <!-- Заголовок -->
+                <h1 class="reveal font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight" style="transition-delay: 80ms;">
+                    Удаленная работа с текстами, отзывами и репутацией брендов <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-violet-600 to-sky-600 animated-gradient-text">прямо из дома</span>
+                </h1>
+
+                <!-- Подзаголовок -->
+                <p class="reveal mt-6 text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed" style="transition-delay: 160ms;">
+                    100% удаленный формат, гибкий график, который легко совмещать с учебой или основной работой. Открыты позиции <strong class="text-slate-800 font-semibold">от 18 лет без опыта</strong> с обучением, а также вакансии <strong class="text-slate-800 font-semibold">для специалистов с опытом от 1 года</strong>.
+                </p>
+
+                <!-- Кнопки действия -->
+                <div class="reveal mt-9 flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 240ms;">
+                    <a href="#vacancies" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl shadow-lg shadow-brand-600/25 hover:-translate-y-0.5 transition-all">
+                        <span>Смотреть 10 вакансий</span>
+                        <i data-lucide="arrow-down" class="w-5 h-5 group-hover:translate-y-0.5 transition-transform"></i>
+                    </a>
+                    <button type="button" data-tab-target="reviews" class="main-tab-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 rounded-2xl hover:-translate-y-0.5 transition-all">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-500 fill-amber-400"></i>
+                        <span>Отзывы сотрудников (85)</span>
+                    </button>
+                </div>
+
+                <!-- Мини-плашки под кнопками -->
+                <div class="reveal mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-4xl mx-auto pt-8 border-t border-slate-100" style="transition-delay: 320ms;">
+                    <div class="flex items-center justify-center gap-2 text-sm font-medium text-slate-600">
+                        <i data-lucide="laptop" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                        <span>100% удаленка</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-sm font-medium text-slate-600">
+                        <i data-lucide="clock" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                        <span>Гибкий график</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-sm font-medium text-slate-600">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                        <span>Без опыта и от 1 года</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-sm font-medium text-slate-600">
+                        <i data-lucide="user-check" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                        <span>Возраст 18+, выплаты 2 р/мес</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАТАЛОГ ВАКАНСИЙ (10 ПОЗИЦИЙ) -->
+        <section id="vacancies" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100/70 px-3 py-1 rounded-lg mb-3">
+                        Актуальные позиции
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                        Открытые вакансии в «Инсайт Текст»
+                    </h2>
+                    <p class="mt-3 text-slate-600">
+                        Выберите подходящий уровень опыта и направление работы. Нажмите «Подробнее», чтобы изучить задачи, или сразу отправьте отклик.
+                    </p>
+                </div>
+
+                <!-- Блок двойной фильтрации -->
+                <div class="reveal bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm mb-10 space-y-4">
+                    <!-- Уровень опыта -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Уровень опыта:</span>
+                        <div class="flex flex-wrap gap-2" id="experience-filters">
+                            <button type="button" data-exp="all" class="exp-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm">
+                                Все уровни (10)
+                            </button>
+                            <button type="button" data-exp="no-exp" class="exp-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:border-emerald-300">
+                                Без опыта (с обучением) (5)
+                            </button>
+                            <button type="button" data-exp="exp-1" class="exp-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:border-amber-300">
+                                Опыт от 1 года (5)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Направление -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Направление:</span>
+                        <div class="flex flex-wrap gap-2" id="vacancy-filters">
+                            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm">
+                                Все направления
+                            </button>
+                            <button type="button" data-filter="reputation" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300">
+                                Отзывы и SERM
+                            </button>
+                            <button type="button" data-filter="content" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300">
+                                Тексты и маркетплейсы
+                            </button>
+                            <button type="button" data-filter="community" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300">
+                                Чаты и модерация
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сетка карточек вакансий -->
+                <div id="vacancies-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточки генерируются скриптом -->
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК ПРЕИМУЩЕСТВ -->
+        <section id="benefits" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-lg mb-3">
+                        Почему выбирают нас
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                        Комфортные условия для работы и роста
+                    </h2>
+                    <p class="mt-3 text-slate-600">
+                        В «Инсайт Текст» новички получают пошаговое обучение с нуля, а опытные специалисты — сложные проекты и повышенную ставку.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="reveal group p-6 rounded-3xl bg-slate-50 border border-slate-200/70 hover:border-brand-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">100% удаленно из любой точки</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Никаких поездок в офис и пробок. Работайте из дома, любимого кафе или в путешествии — нужен только стабильный интернет.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-3xl bg-slate-50 border border-slate-200/70 hover:border-brand-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 60ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Гибкий график (легко совмещать)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Вы сами планируете свое время в течение дня. Подходит как для подработки (от 2–3 часов), так и для полной занятости.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-3xl bg-slate-50 border border-slate-200/70 hover:border-brand-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 120ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Рост от новичка до тимлида</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Можно начать с позиции без опыта, освоить инструменты и через несколько месяцев перейти на должность с повышенной ставкой.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-3xl bg-slate-50 border border-slate-200/70 hover:border-brand-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 180ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Бесплатное обучение и база знаний</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Пошаговые инструкции, шпаргалки и готовые шаблоны ответов. Куратор всегда на связи и поможет разобраться в любой задаче.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-3xl bg-slate-50 border border-slate-200/70 hover:border-brand-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 240ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Возраст от 18 лет</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Мы открыты для совершеннолетних кандидатов любого возраста — у нас комфортно как студентам, так и специалистам с опытом.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-3xl bg-slate-50 border border-slate-200/70 hover:border-brand-300 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 300ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                            <i data-lucide="wallet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Стабильные выплаты 2 раза в месяц</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Прозрачная система начисления оплаты за выполненные задачи или проекты без задержек и скрытых штрафов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАК ПРОХОДИТ СТАРТ -->
+        <section id="steps" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100/70 px-3 py-1 rounded-lg mb-3">
+                        Простой путь в команду
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                        Как начать работать с нами
+                    </h2>
+                    <p class="mt-3 text-slate-600">
+                        От заполнения анкеты до первых оплачиваемых задач проходит всего 1–2 дня.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="reveal group relative p-6 rounded-3xl bg-white border border-slate-200/70 hover:shadow-lg transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/20 group-hover:scale-110 transition-transform">
+                            1
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Отклик на сайте</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Выберите подходящую вакансию и оставьте контакты в форме ниже или напишите нам в Telegram.
+                        </p>
+                    </div>
+
+                    <div class="reveal group relative p-6 rounded-3xl bg-white border border-slate-200/70 hover:shadow-lg transition-all" style="transition-delay: 80ms;">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/20 group-hover:scale-110 transition-transform">
+                            2
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Короткое знакомство</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Менеджер <span class="font-medium text-slate-800">@insait-manager</span> свяжется с вами в Telegram, расскажет детали и ответит на вопросы.
+                        </p>
+                    </div>
+
+                    <div class="reveal group relative p-6 rounded-3xl bg-white border border-slate-200/70 hover:shadow-lg transition-all" style="transition-delay: 160ms;">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/20 group-hover:scale-110 transition-transform">
+                            3
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Онбординг и обучение</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Для новичков — бесплатное обучение за 1–2 дня с наставником. Для опытных — быстрое знакомство с проектами.
+                        </p>
+                    </div>
+
+                    <div class="reveal group relative p-6 rounded-3xl bg-white border border-slate-200/70 hover:shadow-lg transition-all" style="transition-delay: 240ms;">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-emerald-600/20 group-hover:scale-110 transition-transform">
+                            4
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Задачи и выплаты</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Приступаете к работе в удобном графике и получаете стабильные выплаты 2 раза в месяц.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ВКЛАДКА 2: ОТДЕЛЬНАЯ ВКЛАДКА «ОТЗЫВЫ СОТРУДНИКОВ (85+)»               -->
+    <!-- ===================================================================== -->
+    <section id="tab-view-reviews" class="tab-view hidden tab-panel-animate py-12 sm:py-20 bg-slate-50 min-h-[75vh]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Заголовок и сводная статистика -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm mb-8">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-3 py-1 rounded-lg">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            Проверенные отзывы команды
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                            Отзывы сотрудников о работе в «Инсайт Текст»
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Собрали честные впечатления 85 действующих специалистов агентства — от новичков, которые пришли без опыта и прошли обучение с наставником, до старших SERM-специалистов, редакторов и тимлидов.
+                        </p>
+                    </div>
+
+                    <!-- Карточка рейтинга -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-slate-50 to-brand-50/50 rounded-2xl p-5 sm:p-6 border border-slate-200/80">
+                        <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
+                            <div>
+                                <div class="font-display text-4xl sm:text-5xl font-extrabold text-slate-900">4.9 <span class="text-lg font-semibold text-slate-400">/ 5.0</span></div>
+                                <div class="flex items-center gap-1 text-amber-400 mt-1.5">
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <span class="text-xs font-semibold text-slate-600 ml-1.5">85 отзывов</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">96%</div>
+                                <div class="text-xs text-slate-500 max-w-[120px]">рекомендуют работу друзьям</div>
+                            </div>
+                        </div>
+
+                        <!-- Распределение оценок -->
+                        <div class="pt-4 space-y-2 text-xs">
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold text-slate-700 w-14">5 звезд</span>
+                                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-400 rounded-full" style="width: 91.7%;"></div>
+                                </div>
+                                <span class="font-bold text-slate-700 w-8 text-right">78</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold text-slate-700 w-14">4 звезды</span>
+                                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-400 rounded-full" style="width: 8.3%;"></div>
+                                </div>
+                                <span class="font-bold text-slate-700 w-8 text-right">7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель фильтрации и поиска по 85 отзывам -->
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm mb-8 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <!-- Кнопки фильтров -->
+                    <div class="flex flex-wrap gap-2" id="reviews-filters">
+                        <button type="button" data-rev-filter="all" class="rev-filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">
+                            Все отзывы (85)
+                        </button>
+                        <button type="button" data-rev-filter="no-exp" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-emerald-300 transition-all">
+                            Пришли без опыта
+                        </button>
+                        <button type="button" data-rev-filter="exp-1" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-amber-300 transition-all">
+                            С опытом от 1 года
+                        </button>
+                        <button type="button" data-rev-filter="reputation" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300 transition-all">
+                            Отзывы и SERM
+                        </button>
+                        <button type="button" data-rev-filter="marketplace" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300 transition-all">
+                            Маркетплейсы
+                        </button>
+                        <button type="button" data-rev-filter="copywriting" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300 transition-all">
+                            Копирайтинг
+                        </button>
+                        <button type="button" data-rev-filter="community" class="rev-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-brand-300 transition-all">
+                            Чаты и модерация
+                        </button>
+                    </div>
+
+                    <!-- Поиск по отзывам -->
+                    <div class="relative w-full md:w-72 shrink-0">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="reviews-search" placeholder="Поиск по имени, городу или тексту..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
+                    <span id="reviews-counter-text">Показано 15 из 85 отзывов</span>
+                    <button type="button" id="show-all-reviews-btn" class="font-semibold text-brand-600 hover:text-brand-700 underline underline-offset-2">
+                        Раскрыть все 85 отзывов сразу
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка отзывов -->
+            <div id="reviews-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Карточки отзывов рендерятся через JS -->
+            </div>
+
+            <!-- Пагинация / Кнопка «Показать еще» -->
+            <div id="reviews-pagination-controls" class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button type="button" id="load-more-reviews-btn" class="px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all inline-flex items-center gap-2">
+                    <span>Показать еще 15 отзывов</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-scroll-apply="true" class="px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-sm transition-all">
+                    Хочу в команду — откликнуться
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ВКЛАДКА 3: О КОМПАНИИ И FAQ                                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-view-about" class="tab-view hidden tab-panel-animate py-12 sm:py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <!-- О компании -->
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100/70 px-3 py-1 rounded-lg">
+                            О компании и фирменный знак
+                        </span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        Digital-агентство «Инсайт Текст» (Insight Text)
+                    </h2>
+                    <p class="text-base text-slate-600 leading-relaxed">
+                        Мы — современное удаленное агентство полного цикла по работе с контентом и репутацией брендов в интернете. Наша команда помогает интернет-магазинам, крупным брендам и продавцам на маркетплейсах <strong>Wildberries и Ozon</strong> выстраивать дружелюбное и качественное общение с покупателями.
+                    </p>
+                    <p class="text-base text-slate-600 leading-relaxed">
+                        Мы берем на себя всю текстовую работу: от базовых ответов на отзывы и ведения чатов до комплексного SERM-продвижения, SEO-аналитики карточек товаров и коммерческой редактуры. В «Инсайт Текст» открыты двери как для новичков без опыта, так и для специалистов с опытом от 1 года.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900">120+ сотрудников</div>
+                                <div class="text-sm text-slate-500">Работают удаленно из разных городов</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900">Личный наставник</div>
+                                <div class="text-sm text-slate-500">Обучение с нуля и поддержка в чате</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="brand-emblem-showcase bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 space-y-5">
+                        <!-- Крупное превью авторской эмблемы бренда -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/70 shadow-xs">
+                            <div class="brand-emblem-wrap w-16 h-16 rounded-2xl shrink-0 shadow-lg shadow-brand-600/20">
+                                <div class="brand-emblem-glow"></div>
+                                <svg class="brand-emblem-svg w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Эмблема агентства Инсайт Текст">
+                                    <defs>
+                                        <linearGradient id="it-hero-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#4f46e5"/>
+                                            <stop offset="52%" stop-color="#7c3aed"/>
+                                            <stop offset="100%" stop-color="#06b6d4"/>
+                                        </linearGradient>
+                                        <linearGradient id="it-hero-spark" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#fda4af"/>
+                                            <stop offset="100%" stop-color="#fb7185"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#it-hero-grad)"/>
+                                    <rect x="4.5" y="4.5" width="55" height="55" rx="16.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                                    <path d="M16 57.5L11.5 61.5L12.5 55.2" fill="url(#it-hero-grad)"/>
+                                    <path d="M20 20V44M44 20V44" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/>
+                                    <path d="M20 42.5L44 21.5" stroke="#e0f2fe" stroke-width="4.2" stroke-linecap="round"/>
+                                    <line x1="25" y1="15" x2="36" y2="15" stroke="rgba(255,255,255,0.45)" stroke-width="2.4" stroke-linecap="round"/>
+                                    <circle class="emblem-insight-spark" cx="46.5" cy="16.5" r="4.5" fill="url(#it-hero-spark)"/>
+                                    <circle cx="46.5" cy="16.5" r="1.8" fill="#ffffff"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-brand-600">Знак бренда</div>
+                                <div class="font-display font-bold text-slate-900 text-base">Монограмма «И» и смысл</div>
+                                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                                    Диалоговый контур, диагональ текста и искра точного инсайта.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 border-b border-slate-200/70 pb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-600 text-white flex items-center justify-center">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Два уровня карьеры</h3>
+                                <p class="text-xs text-slate-500">Для начинающих и опытных</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200/70">
+                                <div class="flex items-center gap-2 font-semibold text-emerald-700 mb-1">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    Старт без опыта (5 вакансий)
+                                </div>
+                                <p class="text-sm text-slate-600">
+                                    Бесплатное обучение по шаблонам, гибкий график и первые выплаты уже через 2 недели.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200/70">
+                                <div class="flex items-center gap-2 font-semibold text-brand-700 mb-1">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+                                    Опыт от 1 года (5 вакансий)
+                                </div>
+                                <p class="text-sm text-slate-600">
+                                    Старшие SERM-специалисты, ведущие SEO-менеджеры маркетплейсов, редакторы и тимлиды с повышенной ставкой.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Аккордеон -->
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100/70 px-3 py-1 rounded-lg mb-3">
+                        FAQ
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                        Частые вопросы кандидатов
+                    </h2>
+                </div>
+
+                <div class="space-y-3" id="faq-container">
+                    <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-brand-600 transition-colors">
+                            <span>Нужен ли опыт работы, чтобы попасть в команду «Инсайт Текст»?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            У нас открыты два трека: 5 вакансий для новичков полностью без опыта (с бесплатным обучением и шаблонами) и 5 вакансий для специалистов с опытом от 1 года на повышенную ставку. Выбирайте подходящий вариант при отклике!
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-brand-600 transition-colors">
+                            <span>Обучение для новичков действительно бесплатное?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Да, обучение полностью бесплатное. Мы не берем денег за курсы, инструкции или доступ к рабочим кабинетам. Личный наставник помогает разобраться во всех нюансах в первые 1–2 дня.
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-brand-600 transition-colors">
+                            <span>Можно ли работать только с телефона?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Для стартовых вакансий «Специалист по обратной связи», «Помощник комьюнити-менеджера» и «Модератор комментариев» достаточно современного смартфона. Для работы с маркетплейсами, SEO и редактурой нужен ноутбук или ПК.
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-brand-600 transition-colors">
+                            <span>Как устроен гибкий график и сколько часов нужно работать?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Вы сами выбираете удобные интервалы в течение дня (утром, днем или вечером). Можно уделять работе от 2–3 часов в день в качестве подработки или выбрать полную занятость 6–8 часов.
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-brand-600 transition-colors">
+                            <span>Почему принимаете кандидатов строго с 18 лет?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Мы оформляем сотрудничество официально и проводим регулярные выплаты 2 раза в месяц на банковские карты, что по законодательству доступно совершеннолетним гражданам с 18 лет.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ВКЛАДКА 4: ОТДЕЛЬНАЯ ВКЛАДКА КОНТАКТОВ                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-view-contacts" class="tab-view hidden tab-panel-animate py-12 sm:py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100/70 px-3 py-1 rounded-lg mb-3">
+                    Всегда на связи
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                    Контакты отдела подбора «Инсайт Текст»
+                </h2>
+                <p class="mt-3 text-slate-600">
+                    Напишите нам напрямую в Telegram или на почту — укажите выбранную вакансию, ваше имя, возраст и наличие опыта.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+                <!-- Карточка Telegram -->
+                <div class="group p-6 sm:p-8 rounded-3xl bg-white border border-sky-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-md shadow-sky-500/20 group-hover:scale-110 transition-transform">
+                                <i data-lucide="send" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-700">
+                                Быстрый ответ в чате
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Telegram HR-менеджера</h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Менеджер ответит в течение 15–30 минут, расскажет про условия и запишет на обучение или собеседование.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                        <a href="https://t.me/insait-manager" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-colors">
+                            <span>@insait-manager</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                        <button type="button" data-copy="@insait-manager" class="copy-btn p-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition-colors" title="Скопировать логин Telegram">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка Email -->
+                <div class="group p-6 sm:p-8 rounded-3xl bg-white border border-brand-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:scale-110 transition-transform">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700">
+                                Официальная почта
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Электронная почта</h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Для отправки резюме (если претендуете на позиции с опытом от 1 года), анкет и вопросов в отдел кадров.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                        <a href="mailto:insait.mnenie@bk.ru" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors">
+                            <span>insait.mnenie@bk.ru</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                        <button type="button" data-copy="insait.mnenie@bk.ru" class="copy-btn p-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 transition-colors" title="Скопировать Email">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- СКВОЗНОЙ БЛОК ФОРМЫ ОТКЛИКА ВНИЗУ СТРАНИЦЫ (ДОСТУПЕН СО ВСЕХ ВКЛАДОК)  -->
+    <!-- ===================================================================== -->
+    <section id="apply-section" class="py-16 sm:py-24 bg-gradient-to-b from-white to-brand-50/40 border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-600 via-violet-600 to-brand-700 px-6 py-8 sm:px-10 text-white">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold">Откликнуться на вакансию</h2>
+                    <p class="mt-2 text-brand-100 text-sm sm:text-base">
+                        Выберите позицию без опыта или для опытных специалистов — менеджер «Инсайт Текст» свяжется с вами в ближайшее время.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <form id="inline-apply-form" class="space-y-5" novalidate>
+                        <div>
+                            <label for="inline-vacancy" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Интересующая вакансия <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="inline-vacancy" name="vacancy" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                                <optgroup label="Старт без опыта (бесплатное обучение с нуля)">
+                                    <option value="Специалист по работе с обратной связью (ответы на отзывы)">Специалист по работе с обратной связью (ответы на отзывы)</option>
+                                    <option value="Контент-менеджер для маркетплейсов">Контент-менеджер для маркетплейсов</option>
+                                    <option value="Начинающий копирайтер / рерайтер (короткие тексты)">Начинающий копирайтер / рерайтер (короткие тексты)</option>
+                                    <option value="Помощник комьюнити-менеджера (общение в чатах)">Помощник комьюнити-менеджера (общение в чатах)</option>
+                                    <option value="Модератор комментариев и отзывов">Модератор комментариев и отзывов</option>
+                                </optgroup>
+                                <optgroup label="Для специалистов с опытом от 1 года (повышенная ставка)">
+                                    <option value="Старший SERM-специалист (управление репутацией)">Старший SERM-специалист (управление репутацией)</option>
+                                    <option value="Ведущий контент-менеджер маркетплейсов (SEO и аналитика)">Ведущий контент-менеджер маркетплейсов (SEO и аналитика)</option>
+                                    <option value="Коммерческий копирайтер / Редактор">Коммерческий копирайтер / Редактор</option>
+                                    <option value="Тимлид комьюнити-менеджеров (Community Lead)">Тимлид комьюнити-менеджеров (Community Lead)</option>
+                                    <option value="Руководитель группы модерации и контроля качества">Руководитель группы модерации и контроля качества</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inline-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Ваше имя <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="text" id="inline-name" name="name" placeholder="Например: Анна" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                            </div>
+
+                            <div>
+                                <label for="inline-age" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Ваш возраст (18+) <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="number" id="inline-age" name="age" min="18" max="99" placeholder="Например: 24" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inline-contact" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Telegram / WhatsApp / Телефон <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="text" id="inline-contact" name="contact" placeholder="@username или +7 (999) 000-00-00" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                            </div>
+
+                            <div>
+                                <label for="inline-schedule" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Сколько часов в день готовы уделять?
+                                </label>
+                                <select id="inline-schedule" name="schedule" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all">
+                                    <option value="2–3 часа в день (подработка)">2–3 часа в день (подработка)</option>
+                                    <option value="4–5 часов в день (неполный день)" selected>4–5 часов в день (неполный день)</option>
+                                    <option value="6–8 часов в день (полная занятость)">6–8 часов в день (полная занятость)</option>
+                                    <option value="Плавающий график по дням">Плавающий график по дням</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inline-about" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Пару слов о себе и опыте <span class="text-slate-400 font-normal">(необязательно)</span>
+                            </label>
+                            <textarea id="inline-about" name="about" rows="3" placeholder="Например: ищу подработку без опыта или есть опыт работы с маркетплейсами / SERM 1,5 года..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all"></textarea>
+                        </div>
+
+                        <div id="inline-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+                            <span id="inline-error-text">Пожалуйста, проверьте правильность заполнения полей.</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-lg shadow-brand-600/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <span>Отправить отклик</span>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+
+                    <!-- Блок успешной отправки -->
+                    <div id="inline-success" class="hidden text-center py-6 space-y-5">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto animate-bounce">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">Заявка успешно отправлена!</h3>
+                        <p class="text-slate-600 max-w-md mx-auto leading-relaxed">
+                            Спасибо, <span id="success-user-name" class="font-semibold text-slate-900"></span>! Мы получили ваш отклик на позицию <span id="success-vacancy-name" class="font-semibold text-brand-600"></span>.
+                        </p>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 max-w-lg mx-auto text-sm text-slate-600 space-y-3">
+                            <p>Менеджер <strong>«Инсайт Текст»</strong> свяжется с вами в ближайшее время. Вы также можете написать нам первыми для ускорения старта:</p>
+                            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                                <a href="https://t.me/insait-manager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors">
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                    <span>Telegram: @insait-manager</span>
+                                </a>
+                                <a href="mailto:insait.mnenie@bk.ru" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs transition-colors">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                    <span>insait.mnenie@bk.ru</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="pt-1">
+                            <button type="button" id="reset-inline-form" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+                                Отправить еще один отклик
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ (FOOTER) -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-slate-800 items-start">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3 group">
+                        <div class="brand-emblem-wrap w-10 h-10 rounded-xl shadow-md shadow-brand-900/50">
+                            <div class="brand-emblem-glow"></div>
+                            <svg class="brand-emblem-svg w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="it-footer-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#4f46e5"/>
+                                        <stop offset="52%" stop-color="#7c3aed"/>
+                                        <stop offset="100%" stop-color="#06b6d4"/>
+                                    </linearGradient>
+                                    <linearGradient id="it-footer-spark" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fda4af"/>
+                                        <stop offset="100%" stop-color="#fb7185"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#it-footer-grad)"/>
+                                <rect x="4.5" y="4.5" width="55" height="55" rx="16.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                                <path d="M16 57.5L11.5 61.5L12.5 55.2" fill="url(#it-footer-grad)"/>
+                                <path d="M20 20V44M44 20V44" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/>
+                                <path d="M20 42.5L44 21.5" stroke="#e0f2fe" stroke-width="4.2" stroke-linecap="round"/>
+                                <circle class="emblem-insight-spark" cx="46.5" cy="16.5" r="4.5" fill="url(#it-footer-spark)"/>
+                                <circle cx="46.5" cy="16.5" r="1.8" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-lg text-white block leading-none">Инсайт Текст</span>
+                            <span class="text-xs text-brand-400 uppercase tracking-wider">Insight Text Digital Agency</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Удаленное агентство по работе с контентом, маркетплейсами и репутацией брендов в интернете. Вакансии без опыта и для специалистов от 1 года.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5 text-sm">
+                    <div class="text-white font-semibold mb-2">Вкладки сайта</div>
+                    <ul class="space-y-2">
+                        <li><button type="button" data-tab-target="main" class="main-tab-trigger hover:text-white transition-colors">Главная и 10 вакансий</button></li>
+                        <li><button type="button" data-tab-target="reviews" class="main-tab-trigger hover:text-white transition-colors">Отзывы сотрудников (85+)</button></li>
+                        <li><button type="button" data-tab-target="about" class="main-tab-trigger hover:text-white transition-colors">О компании и FAQ</button></li>
+                        <li><button type="button" data-tab-target="contacts" class="main-tab-trigger hover:text-white transition-colors">Контакты HR-отдела</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3 text-sm">
+                    <div class="text-white font-semibold mb-2">Контакты для связи</div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://t.me/insait-manager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 font-medium transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>@insait-manager</span>
+                        </a>
+                        <button type="button" data-copy="@insait-manager" class="copy-btn p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="Скопировать Telegram">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="mailto:insait.mnenie@bk.ru" class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 font-medium transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>insait.mnenie@bk.ru</span>
+                        </a>
+                        <button type="button" data-copy="insait.mnenie@bk.ru" class="copy-btn p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="Скопировать Email">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 Digital-агентство «Инсайт Текст» (Insight Text). Все права защищены.</p>
+                <p>Удаленная работа с контентом и репутацией брендов • 18+</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОДРОБНОСТИ ВАКАНСИИ И ОТКЛИК -->
+    <div id="vacancy-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div id="modal-backdrop" class="modal-backdrop-enter fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="modal-panel-enter relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden my-8">
+                <!-- Верхняя панель модального окна -->
+                <div class="px-6 py-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-2" id="modal-badges">
+                            <!-- Бейджи подставляются динамически -->
+                        </div>
+                        <h3 id="modal-vacancy-title" class="text-xl sm:text-2xl font-bold text-slate-900">
+                            Название вакансии
+                        </h3>
+                    </div>
+                    <button type="button" id="close-modal-btn" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors" aria-label="Закрыть">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Контент модального окна -->
+                <div class="p-6 max-h-[75vh] overflow-y-auto space-y-6">
+                    <div class="flex p-1 bg-slate-100 rounded-xl">
+                        <button type="button" id="tab-details-btn" class="flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all">
+                            Описание вакансии
+                        </button>
+                        <button type="button" id="tab-apply-btn" class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">
+                            Быстрый отклик
+                        </button>
+                    </div>
+
+                    <!-- Вкладка 1: Подробное описание -->
+                    <div id="modal-details-view" class="space-y-5 text-sm sm:text-base">
+                        <p id="modal-vacancy-desc" class="text-slate-600 leading-relaxed"></p>
+
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                                <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-600"></i>
+                                Обязанности:
+                            </h4>
+                            <ul id="modal-duties" class="space-y-2 text-slate-600 list-disc pl-5"></ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4 text-violet-600"></i>
+                                Требования:
+                            </h4>
+                            <ul id="modal-requirements" class="space-y-2 text-slate-600 list-disc pl-5"></ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                                Условия работы:
+                            </h4>
+                            <ul id="modal-conditions" class="space-y-2 text-slate-600 list-disc pl-5"></ul>
+                        </div>
+
+                        <div class="pt-3">
+                            <button type="button" id="modal-go-to-apply" class="w-full py-3.5 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-2">
+                                <span>Откликнуться на эту вакансию</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка 2: Форма отклика в модалке -->
+                    <div id="modal-apply-view" class="hidden">
+                        <form id="modal-apply-form" class="space-y-4" novalidate>
+                            <div>
+                                <label for="modal-vacancy-select" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    Выбранная вакансия
+                                </label>
+                                <select id="modal-vacancy-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-sm font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+                                    <optgroup label="Старт без опыта (обучение с нуля)">
+                                        <option value="Специалист по работе с обратной связью (ответы на отзывы)">Специалист по работе с обратной связью (ответы на отзывы)</option>
+                                        <option value="Контент-менеджер для маркетплейсов">Контент-менеджер для маркетплейсов</option>
+                                        <option value="Начинающий копирайтер / рерайтер (короткие тексты)">Начинающий копирайтер / рерайтер (короткие тексты)</option>
+                                        <option value="Помощник комьюнити-менеджера (общение в чатах)">Помощник комьюнити-менеджера (общение в чатах)</option>
+                                        <option value="Модератор комментариев и отзывов">Модератор комментариев и отзывов</option>
+                                    </optgroup>
+                                    <optgroup label="С опытом работы от 1 года">
+                                        <option value="Старший SERM-специалист (управление репутацией)">Старший SERM-специалист (управление репутацией)</option>
+                                        <option value="Ведущий контент-менеджер маркетплейсов (SEO и аналитика)">Ведущий контент-менеджер маркетплейсов (SEO и аналитика)</option>
+                                        <option value="Коммерческий копирайтер / Редактор">Коммерческий копирайтер / Редактор</option>
+                                        <option value="Тимлид комьюнити-менеджеров (Community Lead)">Тимлид комьюнити-менеджеров (Community Lead)</option>
+                                        <option value="Руководитель группы модерации и контроля качества">Руководитель группы модерации и контроля качества</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="modal-name" class="block text-sm font-semibold text-slate-700 mb-1">
+                                        Ваше имя <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="text" id="modal-name" placeholder="Например: Дмитрий" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="modal-age" class="block text-sm font-semibold text-slate-700 mb-1">
+                                        Ваш возраст (18+) <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="number" id="modal-age" min="18" max="99" placeholder="Например: 25" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="modal-contact" class="block text-sm font-semibold text-slate-700 mb-1">
+                                        Telegram / WhatsApp / Телефон <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="text" id="modal-contact" placeholder="@username или телефон" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="modal-schedule" class="block text-sm font-semibold text-slate-700 mb-1">
+                                        Удобный график в день
+                                    </label>
+                                    <select id="modal-schedule" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                                        <option value="2–3 часа в день">2–3 часа в день</option>
+                                        <option value="4–5 часов в день" selected>4–5 часов в день</option>
+                                        <option value="6–8 часов в день">6–8 часов в день</option>
+                                        <option value="Гибкий / плавающий">Гибкий / плавающий</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="modal-about" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    Пару слов о себе и опыте <span class="text-slate-400 font-normal">(необязательно)</span>
+                                </label>
+                                <textarea id="modal-about" rows="2" placeholder="Напишите, если есть опыт или пожелания по времени связи..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+                            </div>
+
+                            <div id="modal-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                                <span id="modal-error-text">Ошибка заполнения формы</span>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+                                <span>Отправить отклик</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Успешная отправка внутри модалки -->
+                        <div id="modal-success" class="hidden text-center py-6 space-y-4">
+                            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto animate-bounce">
+                                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900">Отклик принят!</h4>
+                            <p class="text-sm text-slate-600">
+                                Спасибо, <span id="modal-success-name" class="font-semibold text-slate-900"></span>! Вы откликнулись на вакансию <span id="modal-success-vacancy" class="font-semibold text-brand-600"></span>.
+                            </p>
+                            <div class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
+                                <p>Менеджер «Инсайт Текст» скоро напишет вам. Прямые контакты для связи:</p>
+                                <div class="flex flex-wrap justify-center gap-2">
+                                    <a href="https://t.me/insait-manager" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-700 transition-colors">
+                                        <i data-lucide="send" class="w-3 h-3"></i>
+                                        <span>@insait-manager</span>
+                                    </a>
+                                    <a href="mailto:insait.mnenie@bk.ru" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition-colors">
+                                        <i data-lucide="mail" class="w-3 h-3"></i>
+                                        <span>insait.mnenie@bk.ru</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <button type="button" id="modal-done-btn" class="mt-2 px-6 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
+                                Отлично, закрыть
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЛОГИКА ПРИЛОЖЕНИЯ (JAVASCRIPT) -->
+    <script>
+        // 1. БАЗА ДАННЫХ ВСЕХ 10 ВАКАНСИЙ (5 БЕЗ ОПЫТА + 5 С ОПЫТОМ ОТ 1 ГОДА)
+        const vacanciesData = [
+            // --- 5 ВАКАНСИЙ БЕЗ ОПЫТА ---
+            {
+                id: 'feedback-specialist',
+                expLevel: 'no-exp',
+                category: 'reputation',
+                badgeText: 'Без опыта • Обучение',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+                icon: 'message-circle-heart',
+                iconBg: 'bg-brand-100 text-brand-600',
+                title: 'Специалист по работе с обратной связью (ответы на отзывы)',
+                shortDesc: 'Официально отвечайте на отзывы покупателей от лица компаний на Wildberries, Ozon и в магазинах приложений, благодарите за заказы и сглаживайте спорные ситуации.',
+                duties: [
+                    'Отвечать на отзывы и вопросы покупателей от лица компаний-партнеров (Wildberries, Ozon, Google Play, App Store).',
+                    'Благодарить клиентов за покупки и положительные оценки.',
+                    'Вежливо разбираться в спорных ситуациях и сглаживать негатив по готовым шаблонам.',
+                    'Передавать сложные технические или логистические обращения старшему менеджеру.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Грамотный русский язык и отсутствие грубых ошибок.',
+                    'Доброжелательность, тактичность и спокойное отношение к разным эмоциям клиентов.',
+                    'Наличие смартфона, ноутбука или ПК со стабильным интернетом.',
+                    'Опыт работы не требуется.'
+                ],
+                conditions: [
+                    'Полностью удаленный формат из любой точки.',
+                    'Гибкий график — вы сами выбираете удобные часы для работы в течение дня.',
+                    'Бесплатное обучение с нуля по понятным инструкциям и поддержка наставника.',
+                    'Стабильные выплаты без задержек (2 раза в месяц).'
+                ]
+            },
+            {
+                id: 'marketplace-content',
+                expLevel: 'no-exp',
+                category: 'content',
+                badgeText: 'Без опыта • Обучение',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+                icon: 'shopping-bag',
+                iconBg: 'bg-violet-100 text-violet-600',
+                title: 'Контент-менеджер для маркетплейсов',
+                shortDesc: 'Оформляйте карточки товаров на Wildberries и Ozon: пишите понятные описания, заполняйте характеристики и помогайте покупателям с вопросами.',
+                duties: [
+                    'Писать простые, понятные и привлекательные описания для карточек товаров.',
+                    'Заполнять характеристики товаров (размер, цвет, состав, комплектация).',
+                    'Отвечать на вопросы покупателей и работать с отзывами внутри площадок (WB, Ozon).',
+                    'Проверять корректность отображения информации в личном кабинете.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Внимательность к деталям и усидчивость.',
+                    'Грамотная письменная речь.',
+                    'Базовое владение компьютером (браузер, простые таблицы).',
+                    'Опыт работы не требуется.'
+                ],
+                conditions: [
+                    '100% удаленная работа из дома.',
+                    'Гибкий график, который легко совмещать с учебой или основной работой.',
+                    'Пошаговое обучение работе с личными кабинетами маркетплейсов.',
+                    'Понятные задачи с готовыми примерами оформления и регулярная оплата.'
+                ]
+            },
+            {
+                id: 'junior-copywriter',
+                expLevel: 'no-exp',
+                category: 'content',
+                badgeText: 'Без опыта • Обучение',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+                icon: 'pen-tool',
+                iconBg: 'bg-emerald-100 text-emerald-600',
+                title: 'Начинающий копирайтер / рерайтер (короткие тексты)',
+                shortDesc: 'Создавайте короткие посты для соцсетей, описания товаров и рекламные объявления по готовым темам, а также переписывайте тексты своими словами.',
+                duties: [
+                    'Писать короткие посты для социальных сетей по готовым темам и планам.',
+                    'Составлять описания для товаров и тексты для рекламных объявлений.',
+                    'Переписывать готовые тексты своими словами (рерайт) с сохранением смысла.',
+                    'Проверять текст на грамотность и легкость восприятия перед сдачей.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Умение грамотно, просто и связно излагать свои мысли.',
+                    'Ответственность и соблюдение оговоренных сроков сдачи текстов.',
+                    'Наличие ПК, ноутбука или смартфона с выходом в интернет.',
+                    'Опыт работы не требуется.'
+                ],
+                conditions: [
+                    'Полностью удаленная работа.',
+                    'Свободный гибкий график: работайте тогда, когда вам удобно.',
+                    'Обучение в процессе работы, подробные задания с примерами и помощь редактора.',
+                    'Своевременная оплата за каждый выполненный текст или фиксированный объем.'
+                ]
+            },
+            {
+                id: 'community-assistant',
+                expLevel: 'no-exp',
+                category: 'community',
+                badgeText: 'Без опыта • Обучение',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+                icon: 'messages-square',
+                iconBg: 'bg-amber-100 text-amber-600',
+                title: 'Помощник комьюнити-менеджера (общение в чатах)',
+                shortDesc: 'Поддерживайте живое и дружелюбное общение в чатах Telegram и VK, отвечайте на вопросы подписчиков по шпаргалке и вовлекайте аудиторию в беседы.',
+                duties: [
+                    'Поддерживать живое и дружелюбное общение в комментариях и чатах брендов (Telegram, VK).',
+                    'Оперативно отвечать на базовые вопросы подписчиков по готовой шпаргалке.',
+                    'Вовлекать аудиторию в обсуждения, задавать вопросы и стимулировать делиться мнением и отзывами.',
+                    'Передавать идеи и пожелания подписчиков команде проекта.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Любовь к общению в переписке, открытость и чувство такта.',
+                    'Грамотная письменная речь.',
+                    'Уверенное пользование мессенджерами и соцсетями.',
+                    'Опыт работы не требуется.'
+                ],
+                conditions: [
+                    'Полностью удаленный формат работы.',
+                    'Гибкий график (можно распределять активность в течение дня).',
+                    'Быстрое обучение правилам общения бренда и постоянная связь с куратором.',
+                    'Стабильные выплаты без задержек.'
+                ]
+            },
+            {
+                id: 'comment-moderator',
+                expLevel: 'no-exp',
+                category: 'community',
+                badgeText: 'Без опыта • Обучение',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+                icon: 'shield-check',
+                iconBg: 'bg-sky-100 text-sky-600',
+                title: 'Модератор комментариев и отзывов',
+                shortDesc: 'Следите за порядком в комментариях на площадках: проверяйте новые отзывы по правилам, удаляйте спам и отвечайте на типовые вопросы.',
+                duties: [
+                    'Проверять новые отзывы и комментарии пользователей на соответствие правилам площадок.',
+                    'Своевременно удалять спам, стороннюю рекламу, оскорбления и запрещенный контент.',
+                    'Отвечать на типовые вопросы пользователей по готовой базе знаний.',
+                    'Следить за порядком и чистотой в ветках обсуждений.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Высокая внимательность и усидчивость.',
+                    'Спокойное, нейтральное отношение к чужим эмоциям в сети.',
+                    'Наличие компьютера или смартфона с хорошим интернетом.',
+                    'Опыт работы не требуется.'
+                ],
+                conditions: [
+                    '100% удаленная работа из любого удобного места.',
+                    'Гибкий график — можно выбирать удобные интервалы для проверки.',
+                    'Короткое и понятное обучение перед началом работы по четкому чек-листу.',
+                    'Регулярные выплаты.'
+                ]
+            },
+
+            // --- 5 НОВЫХ ВАКАНСИЙ С ОПЫТОМ ОТ 1 ГОДА ---
+            {
+                id: 'senior-serm',
+                expLevel: 'exp-1',
+                category: 'reputation',
+                badgeText: 'Опыт от 1 года • Повышенная ставка',
+                badgeClass: 'bg-amber-50 text-amber-800 border-amber-300/80',
+                icon: 'award',
+                iconBg: 'bg-indigo-100 text-indigo-700',
+                title: 'Старший SERM-специалист (управление репутацией)',
+                shortDesc: 'Разрабатывайте стратегии управления репутацией брендов в выдаче Яндекса и Google, работайте с геосервисами и отзовиками и координируйте команду авторов.',
+                duties: [
+                    'Разработка стратегии управления репутацией брендов в поисковой выдаче (Яндекс, Google).',
+                    'Работа с ключевыми отзовиками и геосервисами (Irecommend, Otzovik, Яндекс.Карты, 2ГИС).',
+                    'Аналитика тональности упоминаний бренда, мониторинг информационного поля и вытеснение негатива.',
+                    'Постановка ТЗ, координация и проверка работы младших авторов отзывов.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Опыт работы в SERM / ORM или крауд-маркетинге от 1 года.',
+                    'Понимание алгоритмов модерации популярных площадок-отзовиков и геосервисов.',
+                    'Умение работать с системами мониторинга упоминаний и аналитическими таблицами.'
+                ],
+                conditions: [
+                    '100% удаленная работа из любой точки мира.',
+                    'Гибкий график с фокусом на результат и соблюдение дедлайнов по проектам.',
+                    'Повышенная проектная ставка + бонусы за достижение KPI по рейтингу брендов.',
+                    'Стабильные выплаты 2 раза в месяц и прямая поддержка руководителя отдела.'
+                ]
+            },
+            {
+                id: 'lead-marketplace-seo',
+                expLevel: 'exp-1',
+                category: 'content',
+                badgeText: 'Опыт от 1 года • Повышенная ставка',
+                badgeClass: 'bg-amber-50 text-amber-800 border-amber-300/80',
+                icon: 'bar-chart-3',
+                iconBg: 'bg-purple-100 text-purple-700',
+                title: 'Ведущий контент-менеджер маркетплейсов (SEO и аналитика)',
+                shortDesc: 'Проводите глубокую SEO-оптимизацию карточек товаров на Wildberries и Ozon, собирайте семантику, запускайте A/B-тесты и повышайте конверсию продаж.',
+                duties: [
+                    'SEO-оптимизация карточек товаров на Wildberries и Ozon для вывода в топ поисковой выдачи.',
+                    'Сбор и кластеризация семантического ядра с использованием сервисов аналитики (MPSTATS и аналоги).',
+                    'Проведение A/B-тестирования заголовков, главных фото и инфографики для роста CTR.',
+                    'Работа с воронкой продаж, аналитика конверсии отзывов и постановка ТЗ дизайнерам и младшим менеджерам.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Подтвержденный опыт работы с кабинетами Wildberries и/или Ozon от 1 года.',
+                    'Уверенные навыки SEO-оптимизации карточек и работы с сервисами аналитики маркетплейсов.',
+                    'Аналитический склад ума, умение работать с цифрами и конверсиями.'
+                ],
+                conditions: [
+                    'Полностью удаленный формат сотрудничества.',
+                    'Гибкий график работы без привязки к офису.',
+                    'Повышенный оклад + бонусы за рост позиций и конверсии карточек клиентов.',
+                    'Своевременные выплаты 2 раза в месяц.'
+                ]
+            },
+            {
+                id: 'commercial-editor',
+                expLevel: 'exp-1',
+                category: 'content',
+                badgeText: 'Опыт от 1 года • Повышенная ставка',
+                badgeClass: 'bg-amber-50 text-amber-800 border-amber-300/80',
+                icon: 'file-check-2',
+                iconBg: 'bg-teal-100 text-teal-700',
+                title: 'Коммерческий копирайтер / Редактор',
+                shortDesc: 'Пишите продающие лонгриды, лендинги и экспертные статьи, формируйте Tone of Voice брендов и редактируйте тексты начинающих авторов.',
+                duties: [
+                    'Написание продающих лонгридов, текстов для лендингов, email-рассылок и экспертных статей в блоги.',
+                    'Редактура, фактчекинг и вычитка текстов младших копирайтеров перед сдачей заказчику.',
+                    'Разработка редполитики и Tone of Voice (голоса бренда) для новых клиентов агентства.',
+                    'Проведение коротких интервью с экспертами заказчика для создания глубокого контента.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Опыт работы коммерческим копирайтером или редактором от 1 года (наличие 3–5 примеров работ).',
+                    'Безупречная грамотность, владение инфостилем и умение структурировать сложные тексты.',
+                    'Умение давать конструктивную и бережную обратную связь начинающим авторам.'
+                ],
+                conditions: [
+                    '100% удаленная работа из любого города.',
+                    'Гибкий график с понятным планированием загруженности на неделю.',
+                    'Повышенная оплата за редактуру и экспертные форматы текстов.',
+                    'Регулярные выплаты 2 раза в месяц без задержек.'
+                ]
+            },
+            {
+                id: 'community-teamlead',
+                expLevel: 'exp-1',
+                category: 'community',
+                badgeText: 'Опыт от 1 года • Повышенная ставка',
+                badgeClass: 'bg-amber-50 text-amber-800 border-amber-300/80',
+                icon: 'crown',
+                iconBg: 'bg-amber-100 text-amber-700',
+                title: 'Тимлид комьюнити-менеджеров (Community Lead)',
+                shortDesc: 'Запускайте и масштабируйте брендовые сообщества в Telegram, VK и Discord с нуля, выстраивайте контент-планы вовлечения и руководите группой помощников.',
+                duties: [
+                    'Запуск и масштабирование комьюнити с нуля в Telegram, VK и Discord под задачи брендов.',
+                    'Разработка контент-планов вовлечения, геймификации, конкурсов и активностей в чатах.',
+                    'Антикризисная коммуникация и отработка сложных информационных поводов.',
+                    'Обучение, наставничество и контроль качества работы команды помощников комьюнити-менеджеров.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Опыт в комьюнити-менеджменте или SMM-продвижении сообществ от 1 года.',
+                    'Понимание метрик вовлеченности (ER, активность в чатах, удержание аудитории).',
+                    'Развитые лидерские качества, эмпатия и умение координировать небольшую удаленную команду.'
+                ],
+                conditions: [
+                    'Полностью удаленный формат работы.',
+                    'Гибкий график и самостоятельное планирование смен команды.',
+                    'Конкурентная ставка тимлида + премии за рост активности сообществ.',
+                    'Стабильные выплаты 2 раза в месяц.'
+                ]
+            },
+            {
+                id: 'moderation-lead',
+                expLevel: 'exp-1',
+                category: 'community',
+                badgeText: 'Опыт от 1 года • Повышенная ставка',
+                badgeClass: 'bg-amber-50 text-amber-800 border-amber-300/80',
+                icon: 'shield-alert',
+                iconBg: 'bg-sky-100 text-sky-700',
+                title: 'Руководитель группы модерации и контроля качества',
+                shortDesc: 'Создавайте регламенты модерации для крупных площадок, разбирайте спорные кейсы, обучайте модераторов и контролируйте соблюдение SLA.',
+                duties: [
+                    'Составление регламентов, скриптов и чек-листов модерации для крупных площадок и маркетплейсов.',
+                    'Разбор сложных, нестандартных и спорных кейсов, эскалированных младшими модераторами.',
+                    'Обучение новых сотрудников отдела модерации и проведение регулярных проверок качества.',
+                    'Контроль соблюдения SLA (скорости реакции) и ведение сводной отчетности для заказчиков.'
+                ],
+                requirements: [
+                    'Возраст от 18 лет.',
+                    'Опыт работы в модерации, службе поддержки или контроле качества (QA) от 1 года.',
+                    'Высокая стрессоустойчивость, системность и умение писать понятные инструкции.',
+                    'Уверенное владение Google Таблицами и инструментами командной работы.'
+                ],
+                conditions: [
+                    '100% удаленная работа из дома.',
+                    'Гибкий управленческий график.',
+                    'Повышенный фиксированный оклад + бонус за выполнение SLA командой.',
+                    'Своевременные выплаты 2 раза в месяц.'
+                ]
+            }
+        ];
+
+        // 2. МАССИВ ИЗ 85 УНИКАЛЬНЫХ ОТЗЫВОВ СОТРУДНИКОВ «ИНСАЙТ ТЕКСТ»
+        const employeeReviewsData = [
+            { id: 1, name: "Алина Морозова", city: "Москва", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "8 месяцев в команде", rating: 5, text: "Пришла вообще без опыта после университета. За два дня разобралась с шаблонами ответов для Wildberries и Ozon. Наставник всегда на связи, выплаты приходят стабильно дважды в месяц." },
+            { id: 2, name: "Дмитрий Соколов", city: "Санкт-Петербург", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год 4 месяца в команде", rating: 5, text: "Перешел в «Инсайт Текст» с опытом в крауд-маркетинге. Нравится, что здесь адекватные заказчики, понятные KPI по выводу карточек на Яндекс.Картах в топ и достойная ставка." },
+            { id: 3, name: "Екатерина Волкова", city: "Казань", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "6 месяцев в команде", rating: 5, text: "Совмещаю работу с декретом. Утром и вечером уделяю по 3 часа заполнению карточек товаров на Ozon. Обучили с нуля, показали, как проверять характеристики, всё очень дружелюбно." },
+            { id: 4, name: "Максим Лебедев", city: "Екатеринбург", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "1 год 2 месяца в команде", rating: 5, text: "Работаю с семантикой и A/B-тестами карточек на WB. Агентство оплачивает доступ к сервисам аналитики, нет микроменеджмента — главное показывать рост CTR и конверсии." },
+            { id: 5, name: "София Козлова", city: "Новосибирск", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "5 месяцев в команде", rating: 5, text: "Всегда любила писать, но боялась брать заказы на биржах. Здесь дают четкие ТЗ с примерами, а редактор мягко подсказывает, как улучшить текст. За полгода сильно прокачала слог." },
+            { id: 6, name: "Артем Новиков", city: "Краснодар", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 7 месяцев в команде", rating: 5, text: "Пишу лонгриды и лендинги для клиентов агентства, плюс проверяю работы новичков. Очень здоровый коллектив, редполитика адекватная, гонорары ни разу не задерживали." },
+            { id: 7, name: "Мария Павлова", city: "Минск", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "4 месяца в команде", rating: 5, text: "Обожаю общаться в Telegram! Поддерживаю активность в трех клиентских чатах, отвечаю на вопросы по шпаргалке. График гибкий, легко успеваю учиться на очном." },
+            { id: 8, name: "Игорь Семенов", city: "Самара", role: "Тимлид комьюнити-менеджеров", expType: "exp-1", category: "community", tenure: "1 год 1 месяц в команде", rating: 5, text: "Запускали два крупных сообщества в VK и Telegram с нуля. Радует свобода в придумывании интерактивов и то, что помощники в команде очень ответственные." },
+            { id: 9, name: "Ольга Голубева", city: "Нижний Новгород", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "9 месяцев в команде", rating: 5, text: "Спокойная, понятная работа по четкому чек-листу. Проверяю комментарии с ноутбука, удаляю спам и отвечаю на типовые вопросы. Идеально для тех, кто любит порядок." },
+            { id: 10, name: "Кирилл Егоров", city: "Ростов-на-Дону", role: "Руководитель группы модерации", expType: "exp-1", category: "community", tenure: "1 год 8 месяцев в команде", rating: 5, text: "Пришел полтора года назад на позицию с опытом в поддержке, вырос до руководителя группы. Выстроили прозрачный SLA, команда работает как часы." },
+            { id: 11, name: "Дарья Степанова", city: "Воронеж", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "3 месяца в команде", rating: 5, text: "Начинала с подработки по 2–3 часа вечером, сейчас вышла на полноценную занятость. Нравится, что даже на сложные негативные отзывы есть готовые вежливые шаблоны." },
+            { id: 12, name: "Никита Орлов", city: "Уфа", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "11 месяцев в команде", rating: 4, text: "Интересные проекты в сфере медицины и e-commerce. Иногда бывает много отчетности в конце месяца, но по оплате и отношению руководства всё на высшем уровне." },
+            { id: 13, name: "Виктория Андреева", city: "Пермь", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "7 месяцев в команде", rating: 5, text: "Раньше вообще не знала, как устроен кабинет продавца на Wildberries. Куратор буквально за руку провела по первым пяти карточкам, сейчас делаю их на автомате." },
+            { id: 14, name: "Алексей Макаров", city: "Челябинск", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "1 год 5 месяцев в команде", rating: 5, text: "Отличная удаленка для тех, кто умеет работать с семантикой Ozon и WB. Ставка выше средней по рынку, плюс бонусы за выход карточек в топ-10." },
+            { id: 15, name: "Полина Захарова", city: "Томск", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "2 месяца в команде", rating: 5, text: "Первая работа в жизни, и сразу удаленная! Очень боялась, что не справлюсь, но задания на рерайт и короткие посты оказались посильными и интересными." },
+            { id: 16, name: "Роман Зайцев", city: "Калининград", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "2 года в команде", rating: 5, text: "Работаю из Калининграда, разница во времени с Москвой вообще не мешает благодаря гибкому графику. Ценю, что в «Инсайт Текст» уважают авторский подход." },
+            { id: 17, name: "Ксения Соловьева", city: "Алматы", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "10 месяцев в команде", rating: 5, text: "Живу в Казахстане, устроилась без проблем. Выплаты приходят вовремя, коллектив в рабочих чатах очень теплый и поддерживающий." },
+            { id: 18, name: "Павел Борисов", city: "Тюмень", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "4 месяца в команде", rating: 4, text: "Хорошая подработка на вечернее время. В первые дни пришлось привыкать к правилам разных площадок, но база знаний очень подробная, быстро втянулся." },
+            { id: 19, name: "Елена Королева", city: "Красноярск", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "6 месяцев в команде", rating: 5, text: "Работаю со смартфона и ноутбука. Очень нравится общаться с подписчиками, запускать опросы и собирать обратную связь для брендов." },
+            { id: 20, name: "Сергей Пономарев", city: "Саратов", role: "Тимлид комьюнити-менеджеров", expType: "exp-1", category: "community", tenure: "1 год 3 месяца в команде", rating: 5, text: "До «Инсайт Текст» вел пару пабликов на фрилансе, здесь вырос до тимлида. Нравится системность: есть четкие гайды по антикризисным ситуациям." },
+            { id: 21, name: "Анна Григорьева", city: "Иркутск", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "1 год в команде", rating: 5, text: "Начинала как специалист по ответам на отзывы без опыта, сейчас уже помогаю обучать новичков. Рада, что год назад откликнулась на вакансию!" },
+            { id: 22, name: "Денис Васильев", city: "Барнаул", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "9 месяцев в команде", rating: 5, text: "Грамотно выстроенные процессы в отделе репутации. Авторы пишут живые, естественные тексты, поэтому модерация на отзовиках проходит без проблем." },
+            { id: 23, name: "Юлия Романова", city: "Ярославль", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "5 месяцев в команде", rating: 5, text: "Очень нравится оформлять карточки товаров — сразу видишь красивый результат своей работы. Никаких скрытых штрафов, всё честно." },
+            { id: 24, name: "Владимир Кузнецов", city: "Омск", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "1 год 6 месяцев в команде", rating: 5, text: "Веду 4 крупных магазина на Ozon и WB. Нравится, что к мнению SEO-специалиста прислушиваются при обновлении инфографики и акций." },
+            { id: 25, name: "Татьяна Воробьева", city: "Волгоград", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "7 месяцев в команде", rating: 5, text: "Пишу посты для соцсетей и короткие описания. Для меня огромный плюс — свободный график, могу писать утром до основной работы." },
+            { id: 26, name: "Михаил Федоров", city: "Тула", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 1 месяц в команде", rating: 5, text: "Сбалансированная загрузка, адекватные дедлайны и отсутствие бессмысленных созвонов. Всё решается быстро в рабочих чатах." },
+            { id: 27, name: "Наталья Белова", city: "Рязань", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "8 месяцев в команде", rating: 5, text: "Работаю из дома, экономлю 3 часа в день на дороге. Задачи понятные: слежу за чистотой комментариев и отвечаю пользователям." },
+            { id: 28, name: "Евгений Комаров", city: "Киров", role: "Руководитель группы модерации", expType: "exp-1", category: "community", tenure: "1 год 9 месяцев в команде", rating: 5, text: "Отличная команда контроля качества. Мы сами обновляем регламенты под новые правила площадок, руководство поддерживает инициативы." },
+            { id: 29, name: "Светлана Мельникова", city: "Пенза", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "3 месяца в команде", rating: 4, text: "Очень живая и интересная работа. Сначала переживала, что не успею отвечать в чатах, но шпаргалки реально выручают." },
+            { id: 30, name: "Андрей Тихонов", city: "Липецк", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "6 месяцев в команде", rating: 5, text: "Отвечаю на отзывы в Google Play и App Store. Нравится, что обучение заняло всего один день, и сразу дали первые оплачиваемые задачи." },
+            { id: 31, name: "Валерия Крылова", city: "Ижевск", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "9 месяцев в команде", rating: 5, text: "Пришла без опыта, сейчас уже готовлюсь переходить на позицию ведущего менеджера с SEO. Спасибо наставнику за терпение!" },
+            { id: 32, name: "Илья Шестаков", city: "Астрахань", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год 2 месяца в команде", rating: 5, text: "Работаю в SERM больше трех лет, в «Инсайт Текст» самые прозрачные расчеты и адекватные клиенты." },
+            { id: 33, name: "Оксана Давыдова", city: "Курск", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "4 месяца в команде", rating: 5, text: "Очень благодарна редактору за подробные разборы моих первых текстов. Сейчас пишу намного быстрее и увереннее." },
+            { id: 34, name: "Станислав Баранов", city: "Тверь", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "10 месяцев в команде", rating: 5, text: "Хорошо организована связка между SEO-специалистом, дизайнером и контентчиками. Приятно видеть, как карточки растут в продажах." },
+            { id: 35, name: "Кристина Лазарева", city: "Ставрополь", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "5 месяцев в команде", rating: 5, text: "Удобно совмещать с учебой в магистратуре. Выплаты всегда вовремя, ни разу не было недопониманий с куратором." },
+            { id: 36, name: "Георгий Власов", city: "Сочи", role: "Тимлид комьюнити-менеджеров", expType: "exp-1", category: "community", tenure: "1 год 4 месяца в команде", rating: 5, text: "Веду комьюнити двух брендов, команда помощников подобрана отлично. Гибкий график позволяет жить у моря и спокойно работать." },
+            { id: 37, name: "Марина Гусева", city: "Брянск", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "11 месяцев в команде", rating: 5, text: "Работа без стресса и звонков — всё только в переписке. Для интровертов это просто находка!" },
+            { id: 38, name: "Тимур Сафин", city: "Набережные Челны", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 3 месяца в команде", rating: 5, text: "Редактирую тексты для маркетплейсов и блогов. Нравится, что в агентстве действительно следят за качеством, а не гонятся за дешевым потоком." },
+            { id: 39, name: "Алена Полякова", city: "Белгород", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "2 месяца в команде", rating: 5, text: "Быстро прошла обучение и влилась в чат проекта. Подписчики позитивные, куратор всегда подскажет, если вопрос нестандартный." },
+            { id: 40, name: "Руслан Хакимов", city: "Ульяновск", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "7 месяцев в команде", rating: 4, text: "Начинал без опыта, за пару недель набил руку. Единственное — перед праздниками отзывов становится больше, но и заработок за счет этого растет." },
+            { id: 41, name: "Елизавета Киселева", city: "Владимир", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "6 месяцев в команде", rating: 5, text: "Всё обучение построено на реальных примерах карточек Wildberries и Ozon. Очень понятные таблицы и инструкции." },
+            { id: 42, name: "Артур Миронов", city: "Магнитогорск", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год 5 месяцев в команде", rating: 5, text: "Ценю агентство за стабильность и грамотное распределение задач. Авторы в подчинении исполнительные, негатив отрабатываем оперативно." },
+            { id: 43, name: "Диана Фролова", city: "Сургут", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "8 месяцев в команде", rating: 5, text: "Пишу рекламные объявления и посты. За счет гибкого графика успеваю и гулять с ребенком, и стабильно зарабатывать." },
+            { id: 44, name: "Константин Жуков", city: "Смоленск", role: "Руководитель группы модерации", expType: "exp-1", category: "community", tenure: "1 год 2 месяца в команде", rating: 5, text: "Отличная атмосфера внутри команды. Нет токсичности, все вопросы решаются конструктивно и быстро." },
+            { id: 45, name: "Людмила Осипова", city: "Калуга", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "1 год 1 месяц в команде", rating: 5, text: "Очень рада, что нашла «Инсайт Текст». Работаю из дома уже больше года, выплаты ни разу не подвели." },
+            { id: 46, name: "Вадим Трофимов", city: "Чебоксары", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "11 месяцев в команде", rating: 5, text: "Нравится работать с аналитикой поисковых запросов на WB. Повышенная ставка полностью оправдана объемом и уровнем задач." },
+            { id: 47, name: "Яна Чернова", city: "Оренбург", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "5 месяцев в команде", rating: 5, text: "Совмещаю с основной работой в офисе: веду чаты утром и вечером. Всё прозрачно, наставник всегда поможет." },
+            { id: 48, name: "Глеб Савельев", city: "Кемерово", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "3 месяца в команде", rating: 5, text: "Очень понятный чек-лист модерации. За первый день обучения разобрался во всех правилах и приступил к сменам." },
+            { id: 49, name: "Вероника Щербакова", city: "Иваново", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 6 месяцев в команде", rating: 5, text: "Пишу статьи и редактирую тексты команды. Очень нравится бережная культура общения между редакторами и авторами." },
+            { id: 50, name: "Борис Медведев", city: "Архангельск", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "4 месяца в команде", rating: 5, text: "Работаю с ноутбука, иногда с телефона в дороге. Гибкий график — главный плюс, можно подстроить под любые дела." },
+            { id: 51, name: "Инна Терентьева", city: "Вологда", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "7 месяцев в команде", rating: 5, text: "Научилась с нуля заполнять карточки на Ozon и отвечать на вопросы покупателей. Отличный старт в e-commerce!" },
+            { id: 52, name: "Олег Кондратьев", city: "Чита", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год в команде", rating: 4, text: "Хорошие проекты и своевременная оплата. Часовой пояс +6 к Москве вообще не мешает, задачи беру в удобное для себя окно." },
+            { id: 53, name: "Маргарита Ковалева", city: "Курган", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "6 месяцев в команде", rating: 5, text: "До этого не имела опыта в копирайтинге, но здесь всё объясняют простым языком. Тексты принимают быстро, оплата честная." },
+            { id: 54, name: "Антон Суханов", city: "Мурманск", role: "Тимлид комьюнити-менеджеров", expType: "exp-1", category: "community", tenure: "1 год 5 месяцев в команде", rating: 5, text: "Круто, что агентство развивает направление комьюнити не для галочки, а реально вовлекает аудиторию брендов." },
+            { id: 55, name: "Регина Галеева", city: "Стерлитамак", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "9 месяцев в команде", rating: 5, text: "Очень спокойная и приятная работа. Благодарить покупателей за хорошие оценки и помогать в спорных ситуациях — одно удовольствие." },
+            { id: 56, name: "Всеволод Рябов", city: "Тамбов", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "1 год 3 месяца в команде", rating: 5, text: "Нравится системный подход: есть четкие отчеты по позициям карточек и понятная система премирования за рост продаж." },
+            { id: 57, name: "Зоя Мартынова", city: "Кострома", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "5 месяцев в команде", rating: 5, text: "Работаю в утренние часы перед учебой. Всё четко, без лишней суеты, выплаты приходят точно по графику." },
+            { id: 58, name: "Даниил Ефимов", city: "Петрозаводск", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "4 месяца в команде", rating: 5, text: "Отличная команда! Помогли разобраться с настройками уведомлений и правилами общения в первый же день." },
+            { id: 59, name: "Лариса Никитина", city: "Нижневартовск", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 8 месяцев в команде", rating: 5, text: "Работаю в «Инсайт Текст» почти два года. Стабильный поток интересных задач, адекватные правки и уважительное отношение." },
+            { id: 60, name: "Федор Калинин", city: "Балашиха", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "3 месяца в команде", rating: 5, text: "Нашел вакансию случайно, решил попробовать без опыта. Всё честно: обучение бесплатное, наставник реально помогает." },
+            { id: 61, name: "Аделина Юсупова", city: "Казань", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "8 месяцев в команде", rating: 5, text: "Теперь разбираюсь в карточках Wildberries и Ozon лучше многих знакомых предпринимателей. Спасибо за обучение!" },
+            { id: 62, name: "Ярослав Смирнов", city: "Санкт-Петербург", role: "Руководитель группы модерации", expType: "exp-1", category: "community", tenure: "1 год 4 месяца в команде", rating: 5, text: "Выстроили отличную систему обучения новых модераторов — ребята выходят на линию уже через день полностью подготовленными." },
+            { id: 63, name: "Карина Беляева", city: "Москва", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "5 месяцев в команде", rating: 5, text: "Пишу посты для Telegram-каналов и описания товаров. Очень нравится свобода планирования своего дня." },
+            { id: 64, name: "Эдуард Гаврилов", city: "Новороссийск", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год 1 месяц в команде", rating: 5, text: "Сильная команда по работе с репутацией. Радует, что здесь используют белые и экологичные методы работы с обратной связью." },
+            { id: 65, name: "Ульяна Моисеева", city: "Тольятти", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "6 месяцев в команде", rating: 5, text: "Отвечаю на отзывы клиентов интернет-магазинов. График действительно гибкий, легко подстроить под сессию." },
+            { id: 66, name: "Григорий Анисимов", city: "Владивосток", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "10 месяцев в команде", rating: 4, text: "Работаю с Дальнего Востока, очень удобно, что все задачи ставятся в трекере и не нужно сидеть на бесконечных планерках." },
+            { id: 67, name: "Таисия Корнилова", city: "Подольск", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "7 месяцев в команде", rating: 5, text: "Люблю живое общение, поэтому эта вакансия подошла идеально. Коллектив супер, всегда поддержат." },
+            { id: 68, name: "Леонид Панин", city: "Химки", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "4 месяца в команде", rating: 5, text: "Всё четко по инструкции, никаких подводных камней. Выплаты приходят ровно в указанные даты." },
+            { id: 69, name: "Ева Сорокина", city: "Екатеринбург", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 2 месяца в команде", rating: 5, text: "Отличное место для тех, кто любит работать с текстом глубоко и вдумчиво. Хорошая ставка и приятные коллеги." },
+            { id: 70, name: "Матвей Дорофеев", city: "Новосибирск", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "5 месяцев в команде", rating: 5, text: "Пришел без опыта, быстро освоил работу с отзывами на маркетплейсах. Сейчас стабильно совмещаю с учебой." },
+            { id: 71, name: "Арина Куликова", city: "Самара", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "9 месяцев в команде", rating: 5, text: "Очень понятные примеры оформления карточек. Если возникает вопрос по характеристикам товара, куратор отвечает за 5 минут." },
+            { id: 72, name: "Виктор Бобров", city: "Краснодар", role: "Тимлид комьюнити-менеджеров", expType: "exp-1", category: "community", tenure: "1 год 6 месяцев в команде", rating: 5, text: "Масштабировали несколько крупных чатов в Telegram. Нравится, что руководство доверяет опыту тимлидов." },
+            { id: 73, name: "Снежана Абрамова", city: "Ростов-на-Дону", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "3 месяца в команде", rating: 5, text: "Начинала с самых простых рерайтов, сейчас уже пишу рекламные посты. Очень довольна обучением и поддержкой." },
+            { id: 74, name: "Захар Литвинов", city: "Воронеж", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год 3 месяца в команде", rating: 5, text: "Работаю по нескольким брендам одновременно. График гибкий, оплата прозрачная и без задержек." },
+            { id: 75, name: "Милана Широкова", city: "Пермь", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "8 месяцев в команде", rating: 5, text: "Для меня было важно найти честную удаленку без вложений и с обучением. «Инсайт Текст» полностью оправдал ожидания." },
+            { id: 76, name: "Святослав Костин", city: "Уфа", role: "Руководитель группы модерации", expType: "exp-1", category: "community", tenure: "1 год 1 месяц в команде", rating: 5, text: "Хорошо отлажены процессы взаимодействия между модераторами и заказчиками. Работать комфортно." },
+            { id: 77, name: "Лилия Сафонова", city: "Челябинск", role: "Помощник комьюнити-менеджера", expType: "no-exp", category: "community", tenure: "6 месяцев в команде", rating: 5, text: "Веду два чата в ВК и один в Телеграме. Очень дружелюбная атмосфера как среди подписчиков, так и внутри команды." },
+            { id: 78, name: "Альберт Зуев", city: "Тюмень", role: "Ведущий контент-менеджер маркетплейсов (SEO)", expType: "exp-1", category: "marketplace", tenure: "1 год 4 месяца в команде", rating: 5, text: "Нравится, что здесь ценят аналитический подход к маркетплейсам и платят достойные бонусы за результат." },
+            { id: 79, name: "Камилла Ибрагимова", city: "Астана", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "4 месяца в команде", rating: 5, text: "Работаю из Астаны, всё супер! Обучение заняло пару дней, шаблоны очень удобные." },
+            { id: 80, name: "Николай Прохоров", city: "Омск", role: "Модератор комментариев и отзывов", expType: "no-exp", category: "community", tenure: "7 месяцев в команде", rating: 4, text: "Спокойная, предсказуемая работа на удаленке. Отлично подходит как дополнительный источник дохода." },
+            { id: 81, name: "Агата Гордеева", city: "Нижний Новгород", role: "Коммерческий копирайтер / Редактор", expType: "exp-1", category: "copywriting", tenure: "1 год 5 месяцев в команде", rating: 5, text: "Приятно работать в агентстве, где любят хороший русский язык. Рекомендую коллегам-редакторам." },
+            { id: 82, name: "Тимофей Денисов", city: "Саратов", role: "Контент-менеджер для маркетплейсов", expType: "no-exp", category: "marketplace", tenure: "5 месяцев в команде", rating: 5, text: "Освоил заполнение карточек с нуля за неделю. Сейчас думаю развиваться дальше в сторону SEO." },
+            { id: 83, name: "Элина Максимова", city: "Томск", role: "Начинающий копирайтер / рерайтер", expType: "no-exp", category: "copywriting", tenure: "6 месяцев в команде", rating: 5, text: "Очень нравится, что можно выбирать удобное время для работы. Задания интересные и разнообразные." },
+            { id: 84, name: "Богдан Чернышев", city: "Красноярск", role: "Старший SERM-специалист", expType: "exp-1", category: "reputation", tenure: "1 год 2 месяца в команде", rating: 5, text: "Сильная аналитика, адекватные дедлайны и своевременные выплаты два раза в месяц." },
+            { id: 85, name: "Василиса Попова", city: "Москва", role: "Специалист по обратной связи", expType: "no-exp", category: "reputation", tenure: "10 месяцев в команде", rating: 5, text: "Отличная команда и понятные задачи! Пришла без опыта, сейчас уже уверенный специалист и ни разу не пожалела." }
+        ];
+
+        // Состояние фильтров вакансий и отзывов
+        let currentVacancyExp = 'all';
+        let currentVacancyCat = 'all';
+
+        let currentReviewFilter = 'all';
+        let currentReviewSearch = '';
+        let visibleReviewsCount = 15;
+
+        // Инициализация после загрузки DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupMainTabs();
+            renderVacancies();
+            renderReviews();
+            setupScrollReveal();
+            setupMobileMenu();
+            setupVacancyFilters();
+            setupReviewFilters();
+            setupModal();
+            setupForms();
+            setupFaq();
+            setupCopyButtons();
+        });
+
+        // 0. ПЕРЕКЛЮЧЕНИЕ ОСНОВНЫХ ВКЛАДОК САЙТА
+        function switchMainTab(targetTabName, scrollToTop = true) {
+            const views = document.querySelectorAll('.tab-view');
+            views.forEach(view => {
+                view.classList.add('hidden');
+            });
+
+            const targetView = document.getElementById(`tab-view-${targetTabName}`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                // Перезапуск CSS-анимации вкладки
+                targetView.classList.remove('tab-panel-animate');
+                void targetView.offsetWidth;
+                targetView.classList.add('tab-panel-animate');
+            }
+
+            // Обновляем активное состояние кнопок в шапке (Desktop)
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab-target') === targetTabName;
+                if (isTarget) {
+                    btn.classList.add('active', 'bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('active', 'bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            // Обновляем активное состояние кнопок в мобильном меню
+            document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab-target') === targetTabName;
+                if (isTarget) {
+                    btn.classList.add('bg-brand-50', 'text-brand-600');
+                    btn.classList.remove('text-slate-700');
+                } else {
+                    btn.classList.remove('bg-brand-50', 'text-brand-600');
+                    btn.classList.add('text-slate-700');
+                }
+            });
+
+            if (scrollToTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Обновляем наблюдатель анимаций для видимых элементов
+            setTimeout(() => {
+                document.querySelectorAll(`#tab-view-${targetTabName} .reveal`).forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }, 50);
+        }
+
+        function setupMainTabs() {
+            document.querySelectorAll('.main-tab-btn, .main-tab-trigger, .mobile-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-tab-target');
+                    if (target) {
+                        switchMainTab(target, true);
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                    }
+                });
+            });
+
+            // Кнопки «Откликнуться» плавно прокручивают к сквозной форме отклика внизу
+            document.querySelectorAll('[data-scroll-apply="true"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                    const applySection = document.getElementById('apply-section');
+                    if (applySection) {
+                        applySection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // 1. АНИМАЦИИ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ
+        let revealObserver;
+        function setupScrollReveal() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -30px 0px',
+                threshold: 0.08
+            };
+
+            revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        // 2. РЕНДЕР КАРТОЧЕК ВАКАНСИЙ (10 ПОЗИЦИЙ)
+        function renderVacancies() {
+            const grid = document.getElementById('vacancies-grid');
+            grid.innerHTML = '';
+
+            const filtered = vacanciesData.filter(v => {
+                const matchExp = currentVacancyExp === 'all' || v.expLevel === currentVacancyExp;
+                const matchCat = currentVacancyCat === 'all' || v.category === currentVacancyCat;
+                return matchExp && matchCat;
+            });
+
+            filtered.forEach((vacancy, index) => {
+                const card = document.createElement('div');
+                card.className = 'reveal group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between';
+                card.style.transitionDelay = `${index * 50}ms`;
+
+                const expTag = vacancy.expLevel === 'no-exp' ? 'Без опыта' : 'Опыт от 1 года';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl ${vacancy.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                                <i data-lucide="${vacancy.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${vacancy.badgeClass} text-right">
+                                ${vacancy.badgeText}
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3 leading-snug group-hover:text-brand-600 transition-colors">
+                            ${vacancy.title}
+                        </h3>
+
+                        <!-- Теги -->
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">Удаленно</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">Гибкий график</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">${expTag}</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">18+</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            ${vacancy.shortDesc}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
+                        <button type="button" data-id="${vacancy.id}" data-action="details" class="open-vacancy-btn flex-1 px-4 py-2.5 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-600 text-slate-700 text-sm font-semibold transition-colors text-center">
+                            Подробнее
+                        </button>
+                        <button type="button" data-id="${vacancy.id}" data-action="apply" class="open-vacancy-btn flex-1 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors text-center">
+                            Откликнуться
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+                if (revealObserver) {
+                    revealObserver.observe(card);
+                } else {
+                    card.classList.add('is-visible');
+                }
+            });
+
+            lucide.createIcons();
+
+            document.querySelectorAll('.open-vacancy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const action = btn.getAttribute('data-action');
+                    openVacancyModal(id, action);
+                });
+            });
+        }
+
+        // 3. ФИЛЬТРАЦИЯ ВАКАНСИЙ (ПО ОПЫТУ И НАПРАВЛЕНИЮ)
+        function setupVacancyFilters() {
+            const expButtons = document.querySelectorAll('.exp-btn');
+            expButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    expButtons.forEach(b => {
+                        b.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-50', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-slate-50', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+
+                    currentVacancyExp = btn.getAttribute('data-exp');
+                    renderVacancies();
+                });
+            });
+
+            const catButtons = document.querySelectorAll('.filter-btn');
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    catButtons.forEach(b => {
+                        b.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-50', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-slate-50', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+
+                    currentVacancyCat = btn.getAttribute('data-filter');
+                    renderVacancies();
+                });
+            });
+        }
+
+        // 4. РЕНДЕР И ФИЛЬТРАЦИЯ 85 ОТЗЫВОВ СОТРУДНИКОВ
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            const counterText = document.getElementById('reviews-counter-text');
+            const loadMoreBtn = document.getElementById('load-more-reviews-btn');
+            const showAllBtn = document.getElementById('show-all-reviews-btn');
+
+            const query = currentReviewSearch.trim().toLowerCase();
+
+            const filtered = employeeReviewsData.filter(rev => {
+                let matchFilter = true;
+                if (currentReviewFilter === 'no-exp') matchFilter = rev.expType === 'no-exp';
+                else if (currentReviewFilter === 'exp-1') matchFilter = rev.expType === 'exp-1';
+                else if (currentReviewFilter !== 'all') matchFilter = rev.category === currentReviewFilter;
+
+                const matchQuery = !query ||
+                    rev.name.toLowerCase().includes(query) ||
+                    rev.city.toLowerCase().includes(query) ||
+                    rev.role.toLowerCase().includes(query) ||
+                    rev.text.toLowerCase().includes(query);
+
+                return matchFilter && matchQuery;
+            });
+
+            const sliceToShow = filtered.slice(0, visibleReviewsCount);
+            grid.innerHTML = '';
+
+            if (sliceToShow.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-600 font-medium">По вашему запросу отзывы не найдены. Попробуйте сбросить фильтр или изменить поисковый запрос.</p>
+                    </div>
+                `;
+            } else {
+                sliceToShow.forEach((rev, idx) => {
+                    const initials = rev.name.split(' ').map(p => p[0]).join('');
+                    const expBadge = rev.expType === 'no-exp'
+                        ? '<span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">Старт без опыта</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/70">Опыт от 1 года</span>';
+
+                    let starsHtml = '';
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= rev.rating) {
+                            starsHtml += '<i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>';
+                        } else {
+                            starsHtml += '<i data-lucide="star" class="w-3.5 h-3.5 text-slate-300"></i>';
+                        }
+                    }
+
+                    const card = document.createElement('article');
+                    card.className = 'bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-100 to-violet-100 text-brand-700 font-bold text-sm flex items-center justify-center shrink-0">
+                                        ${initials}
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">${rev.name}</div>
+                                        <div class="text-xs text-slate-500 flex items-center gap-1">
+                                            <i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i>
+                                            <span>${rev.city}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-medium text-slate-400">#${rev.id}</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-0.5">${starsHtml}</div>
+                                ${expBadge}
+                            </div>
+
+                            <div class="text-xs font-semibold text-brand-600 mb-2.5">
+                                ${rev.role}
+                            </div>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                «${rev.text}»
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                            <span class="inline-flex items-center gap-1 text-emerald-600 font-medium">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                Сотрудник проверен
+                            </span>
+                            <span>${rev.tenure}</span>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            counterText.textContent = `Показано ${sliceToShow.length} из ${filtered.length} отзывов`;
+
+            if (sliceToShow.length >= filtered.length) {
+                loadMoreBtn.classList.add('hidden');
+                showAllBtn.classList.add('hidden');
+            } else {
+                loadMoreBtn.classList.remove('hidden');
+                showAllBtn.classList.remove('hidden');
+                const remaining = filtered.length - sliceToShow.length;
+                const nextStep = Math.min(15, remaining);
+                loadMoreBtn.querySelector('span').textContent = `Показать еще ${nextStep} отзывов (осталось ${remaining})`;
+            }
+
+            lucide.createIcons();
+        }
+
+        function setupReviewFilters() {
+            const buttons = document.querySelectorAll('.rev-filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-50', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-slate-50', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+
+                    currentReviewFilter = btn.getAttribute('data-rev-filter');
+                    visibleReviewsCount = 15;
+                    renderReviews();
+                });
+            });
+
+            const searchInput = document.getElementById('reviews-search');
+            searchInput.addEventListener('input', (e) => {
+                currentReviewSearch = e.target.value;
+                visibleReviewsCount = 15;
+                renderReviews();
+            });
+
+            document.getElementById('load-more-reviews-btn').addEventListener('click', () => {
+                visibleReviewsCount += 15;
+                renderReviews();
+            });
+
+            document.getElementById('show-all-reviews-btn').addEventListener('click', () => {
+                visibleReviewsCount = employeeReviewsData.length;
+                renderReviews();
+            });
+        }
+
+        // 5. МОБИЛЬНОЕ МЕНЮ
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        // 6. МОДАЛЬНОЕ ОКНО ВАКАНСИИ
+        const modal = document.getElementById('vacancy-modal');
+        const tabDetailsBtn = document.getElementById('tab-details-btn');
+        const tabApplyBtn = document.getElementById('tab-apply-btn');
+        const detailsView = document.getElementById('modal-details-view');
+        const applyView = document.getElementById('modal-apply-view');
+
+        function switchModalTab(tab) {
+            if (tab === 'details') {
+                detailsView.classList.remove('hidden');
+                applyView.classList.add('hidden');
+                tabDetailsBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                tabDetailsBtn.classList.remove('text-slate-600');
+                tabApplyBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                tabApplyBtn.classList.add('text-slate-600');
+            } else {
+                detailsView.classList.add('hidden');
+                applyView.classList.remove('hidden');
+                tabApplyBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                tabApplyBtn.classList.remove('text-slate-600');
+                tabDetailsBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                tabDetailsBtn.classList.add('text-slate-600');
+            }
+        }
+
+        function openVacancyModal(vacancyId, initialTab = 'details') {
+            const vacancy = vacanciesData.find(v => v.id === vacancyId);
+            if (!vacancy) return;
+
+            const badgesContainer = document.getElementById('modal-badges');
+            const expBadgeHtml = vacancy.expLevel === 'no-exp'
+                ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-700">Без опыта • Обучение с нуля</span>'
+                : '<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-800">Опыт от 1 года • Повышенная ставка</span>';
+
+            badgesContainer.innerHTML = `
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-100 text-brand-700">Удаленно</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violet-100 text-violet-700">Гибкий график</span>
+                ${expBadgeHtml}
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-700">18+</span>
+            `;
+
+            document.getElementById('modal-vacancy-title').textContent = vacancy.title;
+            document.getElementById('modal-vacancy-desc').textContent = vacancy.shortDesc;
+
+            const fillList = (elementId, items) => {
+                const ul = document.getElementById(elementId);
+                ul.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+            };
+
+            fillList('modal-duties', vacancy.duties);
+            fillList('modal-requirements', vacancy.requirements);
+            fillList('modal-conditions', vacancy.conditions);
+
+            document.getElementById('modal-vacancy-select').value = vacancy.title;
+            document.getElementById('inline-vacancy').value = vacancy.title;
+
+            document.getElementById('modal-apply-form').classList.remove('hidden');
+            document.getElementById('modal-success').classList.add('hidden');
+            document.getElementById('modal-error').classList.add('hidden');
+
+            switchModalTab(initialTab);
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeVacancyModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function setupModal() {
+            document.getElementById('close-modal-btn').addEventListener('click', closeVacancyModal);
+            document.getElementById('modal-backdrop').addEventListener('click', closeVacancyModal);
+            document.getElementById('modal-done-btn').addEventListener('click', closeVacancyModal);
+
+            tabDetailsBtn.addEventListener('click', () => switchModalTab('details'));
+            tabApplyBtn.addEventListener('click', () => switchModalTab('apply'));
+            document.getElementById('modal-go-to-apply').addEventListener('click', () => switchModalTab('apply'));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeVacancyModal();
+                }
+            });
+        }
+
+        // 7. ВАЛИДАЦИЯ И ОТПРАВКА ФОРМ
+        function validateApplication(name, age, contact) {
+            if (!name || name.trim().length < 2) {
+                return 'Пожалуйста, укажите ваше имя (минимум 2 буквы).';
+            }
+            const numericAge = parseInt(age, 10);
+            if (isNaN(numericAge) || numericAge < 18) {
+                return 'К сожалению, мы принимаем кандидатов только с 18 лет.';
+            }
+            if (numericAge > 99) {
+                return 'Пожалуйста, укажите корректный возраст.';
+            }
+            if (!contact || contact.trim().length < 4) {
+                return 'Укажите ваш Telegram (@username), WhatsApp или номер телефона для связи.';
+            }
+            return null;
+        }
+
+        function setupForms() {
+            const inlineForm = document.getElementById('inline-apply-form');
+            const inlineError = document.getElementById('inline-error');
+            const inlineErrorText = document.getElementById('inline-error-text');
+            const inlineSuccess = document.getElementById('inline-success');
+
+            inlineForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const vacancy = document.getElementById('inline-vacancy').value;
+                const name = document.getElementById('inline-name').value;
+                const age = document.getElementById('inline-age').value;
+                const contact = document.getElementById('inline-contact').value;
+
+                const errorMsg = validateApplication(name, age, contact);
+                if (errorMsg) {
+                    inlineErrorText.textContent = errorMsg;
+                    inlineError.classList.remove('hidden');
+                    return;
+                }
+
+                inlineError.classList.add('hidden');
+                document.getElementById('success-user-name').textContent = name.trim();
+                document.getElementById('success-vacancy-name').textContent = vacancy;
+
+                inlineForm.classList.add('hidden');
+                inlineSuccess.classList.remove('hidden');
+            });
+
+            document.getElementById('reset-inline-form').addEventListener('click', () => {
+                inlineForm.reset();
+                inlineSuccess.classList.add('hidden');
+                inlineForm.classList.remove('hidden');
+            });
+
+            const modalForm = document.getElementById('modal-apply-form');
+            const modalError = document.getElementById('modal-error');
+            const modalErrorText = document.getElementById('modal-error-text');
+            const modalSuccess = document.getElementById('modal-success');
+
+            modalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const vacancy = document.getElementById('modal-vacancy-select').value;
+                const name = document.getElementById('modal-name').value;
+                const age = document.getElementById('modal-age').value;
+                const contact = document.getElementById('modal-contact').value;
+
+                const errorMsg = validateApplication(name, age, contact);
+                if (errorMsg) {
+                    modalErrorText.textContent = errorMsg;
+                    modalError.classList.remove('hidden');
+                    return;
+                }
+
+                modalError.classList.add('hidden');
+                document.getElementById('modal-success-name').textContent = name.trim();
+                document.getElementById('modal-success-vacancy').textContent = vacancy;
+
+                modalForm.classList.add('hidden');
+                modalSuccess.classList.remove('hidden');
+            });
+        }
+
+        // 8. АККОРДЕОН FAQ
+        function setupFaq() {
+            const toggles = document.querySelectorAll('.faq-toggle');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const item = toggle.parentElement;
+                    const content = item.querySelector('.faq-content');
+                    const icon = item.querySelector('.faq-icon');
+
+                    const isOpen = !content.classList.contains('hidden');
+
+                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        }
+
+        // 9. КОПИРОВАНИЕ КОНТАКТОВ В ОДИН КЛИК
+        function setupCopyButtons() {
+            const toast = document.getElementById('copy-toast');
+            const toastText = document.getElementById('copy-toast-text');
+            let toastTimer;
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const textToCopy = btn.getAttribute('data-copy');
+                    if (!textToCopy) return;
+
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = textToCopy;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        toastText.textContent = `Скопировано: ${textToCopy}`;
+                        toast.classList.remove('translate-y-20', 'opacity-0');
+                        clearTimeout(toastTimer);
+                        toastTimer = setTimeout(() => {
+                            toast.classList.add('translate-y-20', 'opacity-0');
+                        }, 2600);
+                    } catch (err) {
+                        console.error('Ошибка копирования', err);
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
